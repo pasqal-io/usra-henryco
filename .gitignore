@@ -1,0 +1,61 @@
+# ── Editor, OS and Python artefacts ──────────────────────────────────────────
+.vscode/
+.claude/
+.DS_Store
+__pycache__/
+.pytest_cache/
+
+# Distribution / packaging
+*.egg
+*egg-info
+dist/
+
+# Unit test / coverage reports
+.coverage
+coverage.xml
+
+# Credentials (copy .env.example to .env)
+.env
+
+# Run artefacts
+cloud_batches.json
+logs/
+*.csv
+*.png
+*.pdf
+
+# ── Private material (kept on disk, never committed) ─────────────────────────
+# Folders
+/paper/
+/paper_tools/
+/hqcrc_analysis/
+/legacy_flows/
+/notebooks/
+/analysis_out/
+/docs/
+/.audit/
+/results/
+/figures/
+/scripts/generated/
+/backup/
+/release_plan/
+
+# Private tests
+/tests/paper_tools_tests/
+/tests/analysis/
+/tests/legacy_flows_tests/
+
+# Files
+/AUDIT.md
+/TODO.md
+/ARCHITECTURE.md
+/repo_map.md
+/OPEN_SOURCE_AUDIT.md
+/CLAUDE.md
+/CLAUDE.local.md
+/scripts/run_all.py
+
+# Configs: only the base configs and the example sweep are public
+/scripts/configs/*
+!/scripts/configs/base_*.yaml
+!/scripts/configs/example_*.yaml

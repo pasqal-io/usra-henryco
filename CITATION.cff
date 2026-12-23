@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "HENRYCO: hybrid echo-state network on a Rydberg quantum computer (hqcrc)"
+abstract: >-
+  hqcrc is a Python package for hybrid quantum reservoir computing on neutral-atom
+  quantum processors. Each time-series sample drives a Pulser pulse sequence,
+  emulated locally or run on Pasqal Cloud; the measured read-out feeds a classical
+  echo-state reservoir with a ridge-regression read-out that forecasts
+  autoregressively. HENRYCO is a PASQAL and USRA collaboration.
+authors:
+  - given-names: Filip
+    family-names: Wudarski
+  - given-names: Lorenzo
+    family-names: Moro
+  - given-names: Antonio Andrea
+    family-names: Gentile
+  - given-names: Davide
+    family-names: Venturelli
+  - given-names: Shaheen
+    family-names: Acheche
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/pasqal-io/usra-henryco"
+url: "https://github.com/pasqal-io/usra-henryco"
+keywords:
+  - quantum reservoir computing
+  - echo state network
+  - neutral atoms
+  - Rydberg atoms
+  - Pulser
+  - time-series forecasting

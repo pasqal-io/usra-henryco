@@ -1,0 +1,61 @@
+dataset:
+  name: doublescroll        # dimensionless double-scroll circuit (Gauthier et al. 2021)
+  params:                   # forwarded to hqcrc.data.chaotic.double_scroll (defaults: DS_PARAMS)
+    R1: 1.2
+    R2: 3.44
+    R4: 0.193
+    beta: 11.6
+    Ir: 2.25e-5
+    # transient: 500.0      # integration time discarded before sampling
+  initial_conditions: [0.37926545, 0.058339, -0.08167691]   # x0, before the transient
+  dt: 0.1                  # sampling interval; omit to use DS_DT = 0.1
+  # total_steps: auto-computed as 2*train_length + 10 if omitted
+
+# Data normalization (computed on the training window, applied to the full series).
+#   "l2"  (default for doublescroll): u_t = s * d_t / max_{t<=T_train} ||d_t||_2
+#         via hqcrc.data.chaotic.normalize_l2 — guarantees ||u_t||_2 <= s in training.
+#   "abs" / "fro": max-|component| / Frobenius norm (Lorenz conventions).
+# s in [0, 1]; sweep it with a top-level grid key, e.g.  grid: {s: [0.05, 0.1, 0.5, 1.0]}
+normalization: l2
+s: 1.0
+
+hyperparameters:
+  n_qubits: 8
+  seed: 1569
+  backend: "qutip"              # "qutip" | "sv" | "cloud"
+  # measurement_strategy: exp_value | ev_noise | ev_samp | dft | dft2 | dft_th |
+  #   dft_sign | dft_th_sign | dft_closed | rand (sampling ones need `shots`)
+  measurement_strategy: "exp_value"
+  train_length: 1530
+  prune_length: 150
+  test_length: 600
+  leak_rate: 0.4
+  regularization: 1.0e-8
+  # path, reg, save are managed by run_hqcrc.py — do not set here
+
+# What each run writes to disk. All keys optional. Defaults: arrays true, plots true,
+# outcome_fit true, M_arr false (this file turns outcome_fit off and M_arr on).
+# CLI flags (--no-arrays / --no-plots / --no-outcome / --save-M-arr) override these.
+saving:
+  arrays: true          # W_out.npy, predictions.npy, r_fit.npy (+ the two below)
+  plots: true           # plots/timeseries.png
+  outcome_fit: false     # arrays/outcome_fit.pkl — raw circuit output, can be very large
+  M_arr: true          # arrays/M_arr_fit.npy — large for long train_length
+
+layer_pulses:
+  n_layers: 1
+  # f_map: "id"       # default: "id"
+  # sp_radius: 0.9    # default: 0.9
+  # W_style: "rand"   # default: "rand"
+
+measurement_collection: {}
+  # n_qubits is injected automatically from hyperparameters
+
+reservoirs:
+  # f_map: "id"        # default: "id"
+  # f_map_2: "tanh"    # default: "tanh"
+  meas_radius: 15     # default: 15.0
+  # sp_radius: 0.9     # default: 0.9
+  # input_radius: 0.9  # spectral radius of the 'input' reservoir; default: sp_radius
+  res: "res"        # default: "res2"
+  # classical: true    # default: true

@@ -1,0 +1,94 @@
+[project]
+name = "hqcrc"
+version = "0.1.0"
+description = "Hybrid quantum reservoir computing for time-series forecasting on neutral-atom quantum processors."
+authors = [
+    { name = "Filip Wudarski" },
+    { name = "Lorenzo Moro" },
+    { name = "Antonio Andrea Gentile" },
+    { name = "Davide Venturelli" },
+    { name = "Shaheen Acheche" },
+]
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = [
+    "quantum reservoir computing",
+    "echo state network",
+    "neutral atoms",
+    "Rydberg",
+    "Pulser",
+    "time series",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# Runtime dependencies are declared in [tool.poetry.dependencies] (caret constraints).
+dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/pasqal-io/usra-henryco"
+Repository = "https://github.com/pasqal-io/usra-henryco"
+Issues = "https://github.com/pasqal-io/usra-henryco/issues"
+Changelog = "https://github.com/pasqal-io/usra-henryco/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# pandas is needed only by scripts/aggregate.py.
+analysis = ["pandas (>=2.3.3,<3.0.0)"]
+
+[tool.poetry.dependencies]
+numpy = "^2.4.4"
+scipy = "^1.17.1"
+pulser = "^1.8.0"
+pasqal-cloud = "^0.22.0"
+qutip = "^5.2.3"
+# qutip-qip provides qutip.qip (rx, ry in hqcrc/utils/sampling.py).
+qutip-qip = "^0.4.1"
+torch = "^2.10.0"
+requests = "^2.34.2"
+pydantic = "^2.13.4"
+python-dotenv = "^1.2.2"
+tqdm = "^4.67.3"
+pyyaml = "^6.0"
+matplotlib = "^3.10.9"
+emu-sv = "^2.7.7"
+emu-mps = "^2.7.7"
+
+[tool.poetry.group.dev.dependencies]
+jupyter = "^1.0.0"
+pytest = "^7.3.1"
+pytest-cov="^5.0.0"
+taskipy = "^1.10.4"
+pre-commit = "^4.6.0"
+pandas = "^2.0.0"
+seaborn = "^0.13.2"
+ipykernel = "^7.3.0"
+papermill = "^2.7.0"
+pypdf = "^6.19.0"
+[tool.isort]
+profile = "black"
+line_length = 99
+
+[tool.black]
+line-length = 99
+target-version = ["py311", "py312"]
+
+[tool.taskipy.tasks]
+lint = "pre-commit run flake8 --all-files"
+test = "pytest -v"
+format-isort = "pre-commit run isort --all-files"
+format-black = "pre-commit run black --all-files"
+precommit = "pre-commit run --all-files"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

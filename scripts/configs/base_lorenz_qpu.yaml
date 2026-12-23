@@ -1,0 +1,78 @@
+# ── Single Lorenz-63 run on the Pasqal QPU ────────────────────────────────────
+#
+# Every job is billed. Check the plan first (logs in and fetches the device specs,
+# submits nothing):
+#   poetry run python scripts/run_hqcrc.py --config scripts/configs/base_lorenz_qpu.yaml \
+#       --dry-run
+# Submit:
+#   poetry run python scripts/run_hqcrc.py --config scripts/configs/base_lorenz_qpu.yaml \
+#       --confirm-qpu
+# If it dies, re-run the same submit command: it resumes from output_dir/checkpoint.
+# Needs .env at the repo root (PROJECT_ID, USERNAME, PASSWORD).
+#
+# Model settings follow the 8-qubit, 1-layer dft sweeps (leak 0.4, meas_radius 15,
+# abs normalisation, s = 1, 100 shots). Review them before submitting.
+
+output_dir: "results/qpu/lorenz_8Q_1L_dft60_s1_seed1569"
+
+dataset:
+  name: lorenz
+  params:
+    s: 10.0
+    r: 28.0
+    b: 2.667
+  initial_conditions: [17.67715816276679, 12.931379185960404, 43.91404334248268]
+  dt: 0.01
+  # train_length + test_length + 1: prediction stops at test_length. Without it
+  # (default 2*train_length + 10), prediction keeps submitting jobs while the
+  # forecast stays valid, up to train_length steps.
+  total_steps: 2010
+
+normalization: abs      # u = s * d / max|d| over the training window
+s: 1.0
+
+# checkpoint_dir: defaults to <output_dir>/checkpoint for cloud runs; null disables it.
+
+hyperparameters:
+  n_qubits: 8
+  seed: 1569
+  layout: grid4x5
+  centers: [[-19, 0], [19, 0], [-19, 25], [19, 25], [-19, -25], [19, -25]]
+  # replicas: 6
+
+  # ── Where the jobs run ──
+  backend: "cloud"          # Pasqal Cloud; "qutip" / "sv" run locally
+  qpu: true                 # hardware. qpu: false + emulator: true -> EMU_MPS emulator
+  emulator: false           # must be false when qpu is true
+  device: "fresnel_can"     # "fresnel" (FRESNEL) | "fresnel_can" (FRESNEL_CAN1)
+
+  # ── Read-out ──
+  measurement_strategy: "dft"   # cloud needs a sampling strategy: ev_samp | dft | dft2 |
+                                # dft_sign | dft_closed
+  shots: 10                    # runs per job; sampling strategies do not set it
+
+  # ── Cloud scheduling ──
+  batch_size: 1000          # training jobs per batch, 1..1000
+  poll_interval: 5          # seconds between job-status polls
+  # bond_dim: 128           # EMU_MPS only
+
+  train_length: 1530
+  prune_length: 150
+  test_length: 200
+  leak_rate: 0.4
+  regularization: 1.0e-8
+
+saving:
+  arrays: true
+  plots: true
+  outcome_fit: true         # raw QPU counts; keep them, they cannot be re-measured
+  M_arr: true
+
+layer_pulses:
+  n_layers: 1
+
+measurement_collection: {}
+
+reservoirs:
+  meas_radius: 15
+  res: "res"

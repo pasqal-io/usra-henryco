@@ -1,0 +1,88 @@
+# ── Example sweep: 4-qubit Lorenz-63 reservoir, read-out subsets ─────────────
+#
+# A small sweep that runs locally on the QuTiP backend (no cloud credentials).
+# It compares four measurement styles (meas_style) at one initial condition,
+# one seed and one layer. base_config is relative to this file; output_root is
+# relative to the directory you run the commands from (the repository root).
+#
+# Workflow:
+#   1. Generate per-job configs:
+#        poetry run python scripts/gen_sweep.py \
+#            --spec scripts/configs/example_sweep_4Q.yaml \
+#            --output scripts/generated/example_4Q_lorenz/
+#   2. Run every job:
+#        for f in scripts/generated/example_4Q_lorenz/job_*.json; do
+#            poetry run python scripts/run_hqcrc.py --config "$f"
+#        done
+#   3. Aggregate after completion:
+#        poetry run python scripts/aggregate.py \
+#            --sweep-dir results/examples/example_4Q_lorenz/
+#
+# Total jobs = n_ics × n_grid_combos × n_seeds
+# This file: 1 IC × 4 combos × 1 seed = 4 jobs
+
+sweep_name: "example_4Q_lorenz"
+base_config: "base_lorenz.yaml"                    # relative to this file
+output_root: "results/examples"
+
+# ── Initial conditions (structural dimension) ─────────────────────────────────
+# Each IC gets its own ic_XX/ subdirectory.
+# Results are compared across ICs to assess trajectory sensitivity.
+# IC does NOT affect random matrices (that is controlled by seed).
+initial_conditions:
+  - [17.67715816276679, 12.931379185960404, 43.91404334248268]
+# reservoirs:
+#   input_radius: 0
+# ── Seeds (statistical repetition) ───────────────────────────────────────────
+# Each seed controls the random projection matrices W only (not the ODE).
+# Statistical analysis (mean ± std VPT) is computed over seeds in aggregate.py.
+# Reduce to [1569] for a fast sanity check; use 5–10 for publication.
+seeds: [1569]
+# 1963, 1964,  948,1981,  708,  888, 1677,  796,  396, 1024]
+# ── Grid search (cartesian product) ──────────────────────────────────────────
+# Keys are dotted paths into the merged config dict.
+# gen_sweep.py applies these via _set_dotted() — nested config keys are supported.
+grid:
+  hyperparameters.n_qubits:       [4]
+  hyperparameters.leak_rate:      [0.4]
+  hyperparameters.regularization: [1.0e-8]
+  hyperparameters.train_length:      [1530]
+  hyperparameters.test_length:       [300]
+  layer_pulses.n_layers: [1]
+  s: [1.0]
+  measurement_collection.meas_style: ["1", "12", "123", "1r"]
+
+# ── Alternative: random search ────────────────────────────────────────────────
+# Comment out `grid` and uncomment below to use random sampling instead.
+# (Not yet implemented in gen_sweep.py — planned extension.)
+# random_search:
+#   n_samples: 50
+#   hyperparameters.n_qubits:       {type: choice, values: [4, 6, 8]}
+#   hyperparameters.leak_rate:      {type: uniform, low: 0.1, high: 1.0}
+#   hyperparameters.regularization: {type: log_uniform, low: 1.0e-10, high: 1.0e-2}
+
+# ── Parameter reference table ─────────────────────────────────────────────────
+# Add any of the following to `grid:` to include them in the sweep.
+#
+# Hyperparameters:
+#   hyperparameters.n_qubits:           [4, 6, 8, 10]
+  # hyperparameters.leak_rate:          [0.3, 0.5, 0.7, 0.9]
+#   hyperparameters.regularization:     [1e-10, 1e-8, 1e-6, 1e-4, 1e-2]
+#   hyperparameters.ev_noise:           [0.0, 0.01, 0.05, 0.1]
+#   hyperparameters.measurement_strategy: ["exp_value", "ev_noise"]
+#   hyperparameters.layer_type:         ["G", "L", "All"]
+  # hyperparameters.train_length:       [2500, 3500, 4000, 4500, 5000]
+  # hyperparameters.test_length:       [3000]
+#   hyperparameters.backend:            ["qutip", "sv"]
+#   hyperparameters.bond_dim:           [32, 64, 128]    # cloud EMU_MPS only
+#
+# Layer pulses (keys read by scripts/utils.py:build_layer_collection):
+#   layer_pulses.n_layers:              [1, 2, 3]
+#   layer_pulses.sp_radius:             [0.7, 0.9, 1.1]
+#   layer_pulses.W_style:               ["rand", "sparse"]
+#   layer_pulses.f_map:                 ["id", "tanh"]
+#
+# Measurement (keys read by scripts/utils.py:build_measurement_collection):
+#   measurement_collection.meas_style:  ["1", "12", "123", "12s", "1r"]
+#     ("12s" uses an 8-qubit pairing graph unless measurement_collection.special_graph is set)
+#   measurement_collection.meas_qubits: [[0, 1, 2, 3]]

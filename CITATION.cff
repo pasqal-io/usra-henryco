@@ -30,3 +30,25 @@ keywords:
   - Rydberg atoms
   - Pulser
   - time-series forecasting
+preferred-citation:
+  type: generic
+  title: "Measurement-efficient hybrid quantum-classical reservoir computing on a Rydberg processor"
+  authors:
+    - given-names: Filip
+      family-names: Wudarski
+    - given-names: Lorenzo
+      family-names: Moro
+    - given-names: Evan
+      family-names: Philip
+    - given-names: Shaheen
+      family-names: Acheche
+    - given-names: Antonio
+      family-names: Sannia
+    - given-names: Roberta
+      family-names: Zambrini
+    - given-names: Antonio A.
+      family-names: Gentile
+    - given-names: Davide
+      family-names: Venturelli
+  year: 2026
+  url: "https://arxiv.org/abs/2612.39327"

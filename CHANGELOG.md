@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - README: arXiv badge and BibTeX citation of the accompanying paper, [arXiv:2612.39327](https://arxiv.org/abs/2612.39327).
+- `CITATION.cff`: the paper is now the preferred citation.
 
 ## [0.1.0] - 2026-12-23
 

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- README: arXiv badge and BibTeX citation of the accompanying paper, [arXiv:2612.39327](https://arxiv.org/abs/2612.39327).
+
 ## [0.1.0] - 2026-12-23
 
 Initial public release.

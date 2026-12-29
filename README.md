@@ -1,5 +1,7 @@
 # HENRYCO: quantum reservoir computing on Rydberg atoms
 
+[![arXiv: 2612.39327](https://img.shields.io/badge/arXiv-2612.39327-b31b1b.svg)](https://arxiv.org/abs/2612.39327)
+
 HENRYCO (**H**ybrid **E**cho-state **N**etwork on a **RY**dberg quantum **CO**mputer) is a PASQAL and USRA collaboration. Its Python package, `hqcrc`, forecasts time series with a hybrid quantum reservoir computer. A neutral-atom quantum processor, emulated locally or reached through Pasqal Cloud, acts as a nonlinear feature map. A classical echo-state reservoir and a ridge-regression read-out turn those features into a forecast.
 
 The package is research code at version 0.1.0. Interfaces and configuration formats may still change.
@@ -16,7 +18,8 @@ The package is research code at version 0.1.0. Interfaces and configuration form
 - [Things to know](#things-to-know)
 - [Known issues](#known-issues)
 - [Development](#development)
-- [Citation, authors and license](#citation-authors-and-license)
+- [Authors and license](#authors-and-license)
+- [Citation](#citation)
 
 ## How it works
 
@@ -352,9 +355,7 @@ poetry run python examples/quickstart.py  # the quickstart, also run in CI
 
 One test fetches the Fresnel device specification from Pasqal Cloud and needs network access; the others run offline. Pre-commit runs black, isort, flake8 (with docstring checks) and a few smaller fixers. See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions and how to open a pull request.
 
-## Citation, authors and license
-
-**Citation.** If you use this software, please cite it as described in [CITATION.cff](CITATION.cff). A reference to the accompanying paper will be added when it is published.
+## Authors and license
 
 **Authors.** Filip Wudarski, Lorenzo Moro, Antonio Andrea Gentile, Davide Venturelli and Shaheen Acheche. Copyright 2026 Pasqal and Universities Space Research Association.
 
@@ -363,3 +364,21 @@ One test fetches the Fresnel device specification from Pasqal Cloud and needs ne
 **License.** Released under the [Apache License 2.0](LICENSE). Copyright 2026 Pasqal and Universities Space Research Association. The dependencies have their own licenses; in particular, `emu-sv` and `emu-mps` are distributed under the Pasqal Open-Source Software License.
 
 **Contact.** For conduct or security matters, see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
+
+## Citation
+
+If you use this software, please cite the accompanying paper, [arXiv:2612.39327](https://arxiv.org/abs/2612.39327):
+
+```bibtex
+@misc{wudarski2026measurement,
+  title         = {Measurement-efficient hybrid quantum-classical reservoir computing on a Rydberg processor},
+  author        = {Filip Wudarski and Lorenzo Moro and Evan Philip and Shaheen Acheche and Antonio Sannia and Roberta Zambrini and Antonio A. Gentile and Davide Venturelli},
+  year          = {2026},
+  eprint        = {2612.39327},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.39327},
+}
+```
+
+To cite the software itself, see [CITATION.cff](CITATION.cff).

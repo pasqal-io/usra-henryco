@@ -359,6 +359,13 @@ One test fetches the Fresnel device specification from Pasqal Cloud and needs ne
 
 **Authors.** Filip Wudarski, Lorenzo Moro, Antonio Andrea Gentile, Davide Venturelli and Shaheen Acheche. Copyright 2026 Pasqal and Universities Space Research Association.
 
+**Code contributors.**
+
+<a href="https://github.com/filutek"><img src="https://github.com/filutek.png?size=96" width="48" alt="Filip Wudarski" title="Filip Wudarski"></a>
+<a href="https://github.com/lmoroml"><img src="https://github.com/lmoroml.png?size=96" width="48" alt="Lorenzo Moro" title="Lorenzo Moro"></a>
+<a href="https://github.com/aagentile"><img src="https://github.com/aagentile.png?size=96" width="48" alt="Antonio Andrea Gentile" title="Antonio Andrea Gentile"></a>
+<a href="https://github.com/ShaheenPasqal"><img src="https://github.com/ShaheenPasqal.png?size=96" width="48" alt="Shaheen Acheche" title="Shaheen Acheche"></a>
+
 **Acknowledgments.** The authors thank the Pasqal Hardware and Pulser teams for their support in the execution of the experiment. Antonio Sannia and Roberta Zambrini acknowledge funding from the Spanish State Research Agency through the COQUSY project PID2022-140506NB-C21 and -C22, and the María de Maeztu project CEX2021-001164-M, and CoQuaDis project PCI2024-153446, funded by MICIU/AEI/10.13039/501100011033 and by ERDF, EU. Roberta Zambrini also acknowledges the project PID2025-172059NB-C21 funded by MICIU/AEI/10.13039/501100011033.
 
 **License.** Released under the [Apache License 2.0](LICENSE). Copyright 2026 Pasqal and Universities Space Research Association. The dependencies have their own licenses; in particular, `emu-sv` and `emu-mps` are distributed under the Pasqal Open-Source Software License.
